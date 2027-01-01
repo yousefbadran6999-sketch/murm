@@ -3,43 +3,61 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Murm One: a small speaker for quiet rooms</title>
-<meta name="description" content="A concept product store in English and Arabic. Change the finish, turn the knob and take the speaker apart.">
-<meta property="og:title" content="Murm One"><meta property="og:description" content="A small speaker for quiet rooms. A concept project."><meta property="og:image" content="https://yousefbadran6999-sketch.github.io/murm/img/clay.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23c9482b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%2317181b'/%3E%3C/svg%3E">
+<meta name="description" content="A concept product store in English and Arabic for a small speaker that can be repaired at home.">
+<meta property="og:title" content="Murm One"><meta property="og:description" content="A small speaker for quiet rooms. A concept project."><meta property="og:image" content="https://yousefbadran6999-sketch.github.io/murm/img/clay.jpg">
+<meta name="theme-color" content="#2a211a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23b4513c'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%232a211a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Readex+Pro:wght@300;400;500&display=swap" rel="stylesheet">
 <script>try{var l=localStorage.murm_lang||(/^ar/.test(navigator.language)?'ar':'en');document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr'}catch(e){}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/clay.webp">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
-<body data-finish="clay">
-<header><a class="logo" href="#top">Murm</a>
+<body>
+<header><a class="logo" href="#top">murm</a>
   <button id="lang" type="button"><span class="en" lang="ar">عربي</span><span class="ar" lang="en">English</span></button>
-  <button id="bagBtn" type="button"><span class="en">Bag</span><span class="ar">الشنطة</span> <b id="n">0</b></button></header>
+  <button id="bagBtn" type="button"><span class="en">Bag</span><span class="ar">الشنطة</span> <span id="n">0</span></button></header>
 <main id="top">
+
 <section class="hero">
-  <div class="word" aria-hidden="true">Murm</div>
-  <div class="shots"><img src="img/clay.webp" data-f="clay" class="on" alt="Murm One speaker"><img src="img/moss.webp" data-f="moss" alt=""><img src="img/ink.webp" data-f="ink" alt=""><img src="img/chalk.webp" data-f="chalk" alt=""></div>
-  <div class="say"><h1><span class="en">A small speaker for quiet rooms</span><span class="ar">سماعة صغيرة للأوض الهادية</span></h1>
-  <p><span class="en">Murm One is tuned to sound full at low volume, so late music stays in your room.</span><span class="ar">Murm One متظبطة تطلّع صوت مليان وهو واطي، فمزيكا آخر الليل تفضل في أوضتك.</span></p></div>
-  <div class="buy"><div id="fin" role="radiogroup" aria-label="Finish"></div><p class="price"><strong>$189</strong></p><button class="btn" id="add" type="button"><span class="en">Add to bag</span><span class="ar">ضيف للشنطة</span></button></div>
+  <div class="shots"><img src="img/clay.webp" data-f="clay" class="on" alt="" fetchpriority="high"><img src="img/moss.webp" data-f="moss" alt=""><img src="img/ink.webp" data-f="ink" alt=""><img src="img/chalk.webp" data-f="chalk" alt=""></div>
+  <div class="say">
+    <h1>Murm One</h1>
+    <p class="intro"><span class="en">A small speaker for quiet rooms. It sounds full at low volume, so late music stays with you.</span><span class="ar">سماعة صغيرة للأوض الهادية. صوتها مليان وهو واطي، فمزيكا آخر الليل تفضل معاك إنت بس.</span></p>
+    <div class="finish"><span id="finName"></span><div class="fin" role="radiogroup" aria-label="Finish"></div></div>
+    <div class="buy"><button class="btn add" type="button"><span class="en">Add to bag</span><span class="ar">ضيف للشنطة</span></button><span class="price">$189</span></div>
+  </div>
 </section>
-<section class="listen"><div><h2><span class="en">Turn it up a little</span><span class="ar">علّي الصوت شوية</span></h2>
-  <p><span class="en">The metal knob turns past a soft stop at the level of a conversation. Drag it here, or use the arrow keys, to hear a low chord.</span><span class="ar">المفتاح المعدن بيقف وقفة خفيفة عند مستوى الكلام العادي. لفّه هنا، أو استخدم الأسهم، وهتسمع نغمة هادية.</span></p><p id="level" role="status"></p></div>
-  <div id="knob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="-150 -150 300 300" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f5f7"/><stop offset=".5" stop-color="#b9bec6"/><stop offset="1" stop-color="#8c929c"/></linearGradient></defs><g id="marks"></g><circle r="92" fill="#8a9099"/><g id="turn"><circle r="88" fill="url(#g)"/><path d="M0-82v30" stroke="#17181b" stroke-width="7" stroke-linecap="round"/></g></svg></div></section>
-<section class="open" aria-label="Inside Murm One"><div class="pin"><canvas id="parts" role="img" aria-label="Murm One coming apart into its seven parts"></canvas>
-  <div class="tell"><h2><span class="en">Made to come apart</span><span class="ar">معمولة عشان تتفك</span></h2><ol id="list">
-  <li><b><span class="en">Ring and grille</span><span class="ar">الإطار والشبكة</span></b><span class="en">Twist to remove. The steel rinses clean under a tap.</span><span class="ar">لفّهم يطلعوا. الاستيل يتغسل تحت الحنفية.</span></li>
-  <li><b><span class="en">One wide driver</span><span class="ar">سماعة واحدة عريضة</span></b><span class="en">A paper cone with a deep rubber edge moves more air at low volume.</span><span class="ar">مخروط ورق بحافة كاوتش عميقة يحرّك هوا أكتر والصوت واطي.</span></li>
-  <li><b><span class="en">Body</span><span class="ar">الجسم</span></b><span class="en">A single cast shell with no side seams, so nothing rattles.</span><span class="ar">جسم مصبوب حتة واحدة من غير لحامات، فمفيش حاجة تزن.</span></li>
-  <li><b><span class="en">Board and batteries</span><span class="ar">البوردة والبطاريات</span></b><span class="en">Both slide out with one screwdriver, ready to replace.</span><span class="ar">الاتنين يطلعوا بمفك واحد وتقدر تغيّرهم.</span></li></ol></div></div></section>
-<section class="spec"><h2><span class="en">The details</span><span class="ar">التفاصيل</span></h2><dl>
-  <div><dt><span class="en">Size</span><span class="ar">المقاس</span></dt><dd><span class="en">15 × 15 × 9 cm</span><span class="ar">15 × 15 × 9 سم</span></dd></div>
-  <div><dt><span class="en">Weight</span><span class="ar">الوزن</span></dt><dd><span class="en">1.2 kg</span><span class="ar">1.2 كجم</span></dd></div>
+
+<section class="knob">
+  <img src="img/knob.webp" alt="Two fingers turning the brushed steel knob" loading="lazy">
+  <div><h2><span class="en">One knob</span><span class="ar">مفتاح واحد</span></h2>
+  <p><span class="en">Machined from solid steel, with a soft stop at the level of a conversation. There is no app and no voice assistant.</span><span class="ar">مخروط من استيل مصمت، وبيقف وقفة خفيفة عند مستوى الكلام العادي. من غير أبليكيشن ومن غير مساعد صوتي.</span></p></div>
+</section>
+
+<section class="rooms">
+  <figure class="wide"><img src="img/bedside.webp" alt="A moss green Murm One on a bedside table at night" loading="lazy"></figure>
+  <div class="words"><h2><span class="en">Made for the end of the day</span><span class="ar">معمولة لآخر اليوم</span></h2>
+  <p><span class="en">Most speakers lose their bass when you turn them down. Murm One has a single wide driver that keeps voices warm and close, even beside someone asleep.</span><span class="ar">معظم السماعات بتخسر الـ bass لما توطّيها. Murm One فيها وحدة صوت واحدة عريضة بتخلّي الصوت دافي وقريب، حتى لو حد نايم جنبك.</span></p></div>
+  <figure class="tall"><img src="img/kitchen.webp" alt="A chalk Murm One on an oak kitchen shelf" loading="lazy"></figure>
+</section>
+
+<section class="parts">
+  <div class="top2"><h2><span class="en">Every part can be replaced</span><span class="ar">كل حتة فيها تتغيّر</span></h2>
+  <p><span class="en">Six screws and one screwdriver, which comes in the box. When the battery tires in a few years, you change the battery.</span><span class="ar">ست مسامير ومفك واحد موجود في العلبة. لما البطارية تضعف بعد كام سنة، تغيّر البطارية وبس.</span></p></div>
+  <figure><img src="img/parts.webp" alt="Murm One taken apart: ring, grille, driver, body, board, batteries and knob laid out in a row" loading="lazy"></figure>
+</section>
+
+<section class="spec"><h2><span class="en">Details</span><span class="ar">التفاصيل</span></h2><dl>
+  <div><dt><span class="en">Size</span><span class="ar">المقاس</span></dt><dd><span class="en">15 × 15 × 9 cm, 1.2 kg</span><span class="ar">15 × 15 × 9 سم، 1.2 كجم</span></dd></div>
+  <div><dt><span class="en">Body</span><span class="ar">الجسم</span></dt><dd><span class="en">Cast aluminium, powder coated</span><span class="ar">ألومنيوم مصبوب بدهان بودرة</span></dd></div>
   <div><dt><span class="en">Battery</span><span class="ar">البطارية</span></dt><dd><span class="en">18 hours at room volume</span><span class="ar">18 ساعة على صوت الأوضة</span></dd></div>
   <div><dt><span class="en">Connects by</span><span class="ar">التوصيل</span></dt><dd><span class="en">Bluetooth, USB-C or a 3.5 mm cable</span><span class="ar">Bluetooth أو USB-C أو كابل 3.5 مم</span></dd></div>
   <div><dt><span class="en">In the box</span><span class="ar">في العلبة</span></dt><dd><span class="en">Speaker, woven USB-C cable, screwdriver</span><span class="ar">السماعة وكابل USB-C قماش ومفك</span></dd></div></dl></section>
+
+<section class="last"><div><h2>Murm One</h2><p class="price">$189</p></div><div class="fin" role="radiogroup" aria-label="Finish"></div><button class="btn add" type="button"><span class="en">Add to bag</span><span class="ar">ضيف للشنطة</span></button></section>
 </main>
-<footer><p><span class="en">Murm is a concept project. The speaker does not exist and nothing is for sale.</span><span class="ar">Murm مشروع تخيلي. السماعة مش موجودة ومفيش حاجة للبيع.</span></p><p><span class="en">Product model, images and website by </span><span class="ar">تصميم المنتج والصور والموقع: </span><a href="https://yousefbadran6999-sketch.github.io/">Yousef Badran</a></p></footer>
+<footer><p><span class="en">Murm is a concept project. The speaker does not exist and nothing is for sale. The photographs are AI-generated from my own 3D model.</span><span class="ar">Murm مشروع تخيلي. السماعة مش موجودة ومفيش حاجة للبيع. الصور متولّدة بالذكاء الاصطناعي من موديل 3D من تصميمي.</span></p><p><span class="en">Design and code by </span><span class="ar">تصميم وبرمجة </span><a href="https://yousefbadran6999-sketch.github.io/"><span class="en">Yousef Badran</span><span class="ar">يوسف بدران</span></a></p></footer>
 <dialog id="bag" aria-labelledby="bagT"><div class="top"><h2 id="bagT"><span class="en">Your bag</span><span class="ar">شنطتك</span></h2><button type="button" id="close"><span class="en">Close</span><span class="ar">قفل</span></button></div><div id="items"></div><div class="sum" id="sum"></div></dialog>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body></html>
